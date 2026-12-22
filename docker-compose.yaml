@@ -1,0 +1,13 @@
+services:
+  mpd-bench:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    image: local/mpdroot-bench:a9
+    mem_limit: 5g
+    memswap_limit: 8g
+    environment:
+      - EVENTS=5
+    volumes:
+      - /var/cvmfs:/cvmfs:ro,rslave
+      - ./work:/work
